@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>VIBHUU X STUDY HUB ⚔️ | CDS NDA AFCAT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            background: #03060c;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d4af37, #b8942e);
+            border: none;
+            color: #0a0a0a;
+            font-weight: bold;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-gold:hover { transform: scale(1.03); }
+
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000 url('https://i.postimg.cc/BvYF5Jdn/IMG-20260424-175257-219.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 2000;
+            transition: opacity 0.8s ease;
+        }
+        .intro-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 0 0 20px black;
+            background: rgba(0,0,0,0.6);
+            padding: 15px 30px;
+            border-radius: 50px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 0.7; transform: scale(1);}
+            50% { opacity: 1; transform: scale(1.02);}
+            100% { opacity: 0.7; transform: scale(1);}
+        }
+
+        #access-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #010511 url('https://i.postimg.cc/KjXRQjQm/IMG-20260424-175257-714.jpg') center/cover no-repeat;
+            justify-content: center;
+            align-items: center;
+            z-index: 1999;
+        }
+        .access-card {
+            background: rgba(10, 20, 35, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 30px;
+            width: 340px;
+            text-align: center;
+            border: 1px solid #d4af37;
+        }
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+            margin: 20px 0;
+        }
+        .password-wrapper input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            background: #000;
+            border: 1px solid #333;
+            color: #d4af37;
+            font-size: 18px;
+            letter-spacing: 4px;
+            border-radius: 30px;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 20px;
+            color: #aaa;
+        }
+
+        #apps-menu {
+            display: none;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: url('https://i.postimg.cc/jjYJPNzd/intense-battlefield-action-stockcake.jpg') center/cover fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+        #apps-menu::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 0;
+        }
+        #apps-menu > * { position: relative; z-index: 1; }
+        
+        .dashboard-header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #d4af37, #ffd966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            padding: 15px 25px;
+            border-radius: 60px;
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .apps-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .app-card {
+            background: linear-gradient(145deg, #0f1625, #080c18);
+            border-radius: 28px;
+            width: 270px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        .app-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+        }
+        .app-icon { font-size: 50px; margin-bottom: 15px; }
+        .app-name { font-size: 22px; font-weight: bold; color: #d4af37; }
+        .app-badge { font-size: 12px; color: #aaa; margin-top: 8px; }
+
+        .batch-layer {
+            display: none;
+            padding: 30px 20px;
+            max-width: 1300px;
+            margin: 0 auto;
+            background: url('https://i.postimg.cc/D0JY25bJ/IMG-20260426-133917-273.jpg') center/cover fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+        .batch-layer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 0;
+        }
+        .batch-layer > * { position: relative; z-index: 1; }
+        
+        .batch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
+        }
+        .batch-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        .batch-card {
+            background: linear-gradient(145deg, #0f1625, #080c18);
+            border-radius: 24px;
+            width: 280px;
+            padding: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(212,175,55,0.2);
+        }
+        .batch-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+        .batch-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .batch-subtitle { font-size: 12px; color: #bbb; }
+        .lecture-count { margin-top: 12px; font-size: 11px; color: #d4af37; }
+
+        #subject-grid {
+            display: none;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: url('https://i.postimg.cc/D0JY25bJ/IMG-20260426-133917-273.jpg') center/cover fixed;
+            min-height: 100vh;
+            position: relative;
+        }
+        #subject-grid::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 0;
+        }
+        #subject-grid > * { position: relative; z-index: 1; }
+        
+        .subject-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+        .subject-card {
+            background: rgba(0,0,0,0.7);
+            border-radius: 20px;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(212,175,55,0.3);
+            background-size: cover !important;
+        }
+        .subject-card span {
+            background: rgba(0,0,0,0.7);
+            padding: 8px 12px;
+            border-radius: 30px;
+            width: 90%;
+        }
+        .subject-card:hover {
+            transform: scale(1.02);
+            border-color: #d4af37;
+        }
+
+        .back-btn {
+            background: #d4af37;
+            color: black;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1f2e;
+            color: #d4af37;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 13px;
+            z-index: 9999;
+            display: none;
+            border: 1px solid #d4af37;
+        }
+
+        @media (max-width: 650px) {
+            .app-card, .batch-card { width: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="intro-overlay">
+    <div class="intro-text">⚔️ VIBHUU X STUDY HUB ⚔️</div>
+    <p style="margin-top: 15px;">Loading Defence Portal...</p>
+</div>
+
+<div id="access-screen">
+    <div class="access-card">
+        <h2 style="color:#d4af37;">🔐 ACCESS DENIED</h2>
+        <p style="font-size:13px; margin:10px 0;">Authentication Required for System Unlock 
+                                                       {FOR PASSWORD JOIN WHATSAPP}</p>
+        <div style="display:flex; gap:15px; justify-content:center; margin:15px 0;">
+            <a href="https://t.me/VIBHUUXMAHI" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" width="28"></a>
+            <a href="https://whatsapp.com/channel/0029Vb7xkiA2975K3QIa7n3s" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="28"></a>
+        </div>
+        <div class="password-wrapper">
+            <input type="password" id="pass-field" placeholder="********">
+            <span class="eye-icon" id="togglePassword">👁️</span>
+        </div>
+        <button class="btn-gold" onclick="checkPassword()">UNLOCK HUB</button>
+    </div>
+</div>
+
+<div id="apps-menu">
+    <div class="dashboard-header">
+        <h1>⚡ VIBHUU DEFENCE HUB ⚡</h1>
+        <p style="color:#aaa;">Select Your Mission</p>
+    </div>
+    <div class="stats-row">
+        <div class="stat-card">📚 8000+ Lectures</div>
+        <div class="stat-card">🎯 15+ Batches</div>
+        <div class="stat-card">📖 PDF Notes</div>
+        <div class="stat-card">⚔️ CDS/NDA/AFCAT</div>
+    </div>
+    <div class="apps-grid" id="appsContainer"></div>
+    <button class="back-btn" id="globalBackBtn" style="position:fixed; bottom:20px; right:20px; display:none;">🏠 Main Menu</button>
+</div>
+
+<div id="batchLayer" class="batch-layer">
+    <div class="batch-header">
+        <h2 id="batchAppTitle" style="color:#d4af37;">Batches</h2>
+        <button class="back-btn" id="backToAppsBtn">◀ Back</button>
+    </div>
+    <div class="batch-grid" id="batchContainer"></div>
+</div>
+
+<div id="subject-grid">
+    <div class="batch-header">
+        <h2 id="subjectBatchName" style="color:#d4af37;">Subjects</h2>
+        <button class="back-btn" id="backToBatchBtn">◀ Back</button>
+    </div>
+    <div class="subject-grid-container" id="subjectContainer"></div>
+</div>
+
+<div id="toastMsg" class="toast-msg">🔗 Opening secure channel...</div>
+
+<script>
+    // ==================== EYE BUTTON ====================
+    const toggleBtn = document.getElementById('togglePassword');
+    const passField = document.getElementById('pass-field');
+    toggleBtn.addEventListener('click', function() {
+        const type = passField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passField.setAttribute('type', type);
+        this.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+
+    // ==================== BASE64 ENCODED DATA (YOUR ENCODED TEXT) ====================
+    const ENCODED_DATA = "QWxwaGEgQ0RTIE9UQSAxIDIwMjYgaHR0cHM6Ly90Lm1lLyszNzh5TExvdWtzZ3paV1ZsICAKQWxwaGEgQ0RTIElNQSAxIDIwMjYgaHR0cHM6Ly90Lm1lLyt6QmNpaGlqRzJsSTNOVFJsCkJyYXZvIE5EQSBHQVQgMSAyMDI2IGh0dHBzOi8vdC5tZS8reGdHb3l3SGNOQUZpWkdGbApCcmF2byBOREEgTUFUSFMgMSAyMDI2IGh0dHBzOi8vdC5tZS8rbklHbm1IeW40RkZtWVRjOQpFY2hvIEFGQ0FUIDEgMjAyNiBodHRwczovL3QubWUvK1NfdTljeXluZWFoaE1ESmwgCkNoYXJsaWUgQUZDQVQgMiAyMDI1IGh0dHBzOi8vdC5tZS8rcktDUGVTaUtiWUppTlRWbApEZWx0YSBDQVBGIDEgKyAyIGh0dHBzOi8vdC5tZS8rUDFuVXF5R25NOGMwTVRFOQoKCjIuIEpPVVJORVkgRVhUUkFPUkRJTkFSWQpJLiBFaWdodCBwdXJzb290cyBDRFMgT1RBIDEgMjAyNiBodHRwczovL3QubWUvRWlnaHRwdXJzdWl0c0NEU09UQQpJSS4gRWlnaHQgcHVyc29vdHMgQ0RTIElNQSAxIDIwMjYgaHR0cHM6Ly90Lm1lL0VpZ2h0UHVyc29vdHNqb3VybmV5ZXh0cmEKSUlJLiBFaWdodCBwdXJzb290cyBOREEgMSAyMDI2IGh0dHBzOi8vdC5tZS9FaWdodHB1cnN1aXRzQ0RTT1RBCgoKMy4gTEFLU0hZQSBDRFMKSS4gQWJoYXkgYmF0Y2ggaHR0cHM6Ly90Lm1lLys3dXB4MG1MS2JmZzFOekkxCgoKNC4gRElHSVBISSBbQUtISUwgU0lSXQpJLiBFbGl0ZSBGb3JjZSBOREFtYXRocyAxIDIwMjYgaHR0cHM6Ly90Lm1lL2VsaXRlZm9yY2VuZGExMjAyNgoKCjUuIERSRUFNRVJTIEFDQURFTVkKSS4gWWFrZWVuIE5EQSAxIDIwMjYgaHR0cHM6Ly90Lm1lLythUUxiQ3AyZHRGQmpPVFJsCklJLiBZb2RoYSBOREEobWF0aHMpIDEgMjAyNiBodHRwczovL3QubWUvK2FRTGJDcDJkdEZCak9UUmwKCgo2LiBQVyBERUZFTkNFCkkuIFB3IG9mZmxpbmUgYmF0Y2ggaHR0cHM6Ly90Lm1lLyt6OXFxRDdNYTYxWmtNMlkxCklJLiBwdyBzaGF1cnlhCgoKNy4gUGFybXZlZXIgNC4wIGJhdGNoIGh0dHBzOi8vdC5tZS8rdEFuVERHN0Y2ZlJtTW1RMQoKCjguIENvbXBsZXRlIGJhdGNoIFBsYXlsaXN0IGh0dHA6Ly90Lm1lL1ZJQkhVVTA3X2JvdA==";
+
+    // Decode function
+    function decodeBase64(str) {
+        try {
+            return atob(str);
+        } catch(e) {
+            return "";
+        }
+    }
+
+    // Parse decoded text into a map
+    function buildLinkMap() {
+        const decoded = decodeBase64(ENCODED_DATA);
+        const lines = decoded.split('\n');
+        const map = new Map();
+        
+        for (let line of lines) {
+            line = line.trim();
+            if (line.length === 0) continue;
+            
+            // Find URL in line
+            const urlMatch = line.match(/(https?:\/\/[^\s]+)/);
+            if (urlMatch) {
+                const url = urlMatch[1];
+                // Extract batch name (everything before the URL)
+                let batchName = line.substring(0, line.indexOf(url)).trim();
+                // Clean up batch name
+                batchName = batchName.replace(/^[\d\.]+\s*/, '').trim();
+                if (batchName && url) {
+                    map.set(batchName, url);
+                }
+            }
+        }
+        return map;
+    }
+
+    const LINK_MAP = buildLinkMap();
+
+    // ==================== APPS CONFIG ====================
+    const APPS_DATA = [
+        { name: "CDS JOURNEY", icon: "🎯", batches: [
+            { title: "Golf CDS 2 2026", subtitle: "CDS-2 Target", type: "golf", img: "https://i.postimg.cc/HnJJHKWR/Screenshot-20260425-223141-Google-1.jpg" },
+            { title: "Hotel NDA 2 2026", subtitle: "NDA-2 Target", type: "golf", img: "https://i.postimg.cc/s2yZSwKV/batch2.jpg" },
+            { title: "Alpha CDS OTA 1 2026", subtitle: "OTA Focus | Approval Required", type: "approval", linkKey: "Alpha CDS OTA 1 2026" },
+            { title: "Alpha CDS IMA 1 2026", subtitle: "IMA Focus | Approval Required", type: "approval", linkKey: "Alpha CDS IMA 1 2026" },
+            { title: "Bravo NDA GAT 1 2026", subtitle: "NDA GAT | Approval Required", type: "approval", linkKey: "Bravo NDA GAT 1 2026" },
+            { title: "Bravo NDA MATHS 1 2026", subtitle: "NDA Maths | Approval Required", type: "approval", linkKey: "Bravo NDA MATHS 1 2026" },
+            { title: "Echo AFCAT 1 2026", subtitle: "AFCAT Phase 1 | Approval", type: "approval", linkKey: "Echo AFCAT 1 2026" },
+            { title: "Charlie AFCAT 2 2025", subtitle: "AFCAT Phase 2 | Approval", type: "approval", linkKey: "Charlie AFCAT 2 2025" },
+            { title: "Delta CAPF 1 + 2", subtitle: "CAPF Prep | Approval Required", type: "approval", linkKey: "Delta CAPF 1 + 2" }
+        ] },
+        { name: "JOURNEY EXTRAORDINARY", icon: "🌟", batches: [
+            { title: "Eight pursoots CDS OTA 1 2026", subtitle: "OTA Intensive | Direct Join", type: "direct", linkKey: "Eight pursoots CDS OTA 1 2026" },
+            { title: "Eight pursoots CDS IMA 1 2026", subtitle: "IMA Focus | Direct Join", type: "direct", linkKey: "Eight pursoots CDS IMA 1 2026" },
+            { title: "Eight pursoots NDA 1 2026", subtitle: "NDA Warrior | Direct Join", type: "direct", linkKey: "Eight pursoots NDA 1 2026" }
+        ] },
+        { name: "LAKSHYA CDS", icon: "⚡", batches: [ 
+            { title: "Abhay batch", subtitle: "CDS Intensive | Approval", type: "approval", linkKey: "Abhay batch" } 
+        ] },
+        { name: "DIGIPHI [AKHIL SIR]", icon: "📐", batches: [ 
+            { title: "Elite Force NDAmaths 1 2026", subtitle: "Maths Focus | Direct Join", type: "direct", linkKey: "Elite Force NDAmaths 1 2026" } 
+        ] },
+        { name: "DREAMERS ACADEMY", icon: "🏆", batches: [
+            { title: "Yakeen NDA 1 2026", subtitle: "NDA Foundation | Approval", type: "approval", linkKey: "Yakeen NDA 1 2026" },
+            { title: "Yodha NDA (maths) 1 2026", subtitle: "Advanced Maths | Approval", type: "approval", linkKey: "Yodha NDA (maths) 1 2026" }
+        ] },
+        { name: "PW DEFENCE", icon: "📘", batches: [
+            { title: "PW offline batch", subtitle: "Classroom | Approval", type: "approval", linkKey: "PW offline batch" },
+            { title: "PW shaurya", subtitle: "Shaurya Batch | Approval", type: "approval", linkKey: "PW shaurya" }
+        ] },
+        { name: "Parmveer 4.0 batch", icon: "🛡️", batches: [ 
+            { title: "Parmveer 4.0 batch", subtitle: "Elite Batch | Approval", type: "approval", linkKey: "Parmveer 4.0 batch" } 
+        ] },
+        { name: "Complete batch Playlist", icon: "📺", batches: [ 
+            { title: "Master Playlist", subtitle: "All Lectures | Direct Join", type: "direct", linkKey: "Complete batch Playlist" } 
+        ] }
+    ];
+
+    const SUBJECTS = ["English Breakfast", "English Vocabulary", "Human Geography", "Medieval History", "Modern History", "Physics", "Indian Geography", "Ancient History", "Polity", "Maths"];
+    const SUBJECT_BGS = [
+        "https://img.freepik.com/free-vector/english-concept-design-with-open-book-pen_23-2148767744.jpg",
+        "https://img.freepik.com/free-vector/world-languages-concept_23-2147771746.jpg",
+        "https://img.freepik.com/free-vector/globe-with-earth-layers_1308-28318.jpg",
+        "https://img.freepik.com/free-vector/medieval-knight-concept_23-2148784110.jpg",
+        "https://img.freepik.com/free-vector/modern-city-skyline_23-2147761108.jpg",
+        "https://img.freepik.com/free-vector/physics-science-element_23-2147771803.jpg",
+        "https://img.freepik.com/free-vector/india-map-with-cultural-element_23-2147761001.jpg",
+        "https://img.freepik.com/free-vector/buddha-sculpture-concept_23-2148784112.jpg",
+        "https://img.freepik.com/free-vector/parliament-building-concept_23-2148784114.jpg",
+        "https://img.freepik.com/free-vector/mathematics-formula-with-calculator_23-2147771811.jpg"
+    ];
+
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwjhAQHtEKrZxSQnbI89ke5h6EQ5zsRFW44PHToYhlCQRRei5P59gvZahdPhVjdCvTg/exec";
+    let currentApp = null;
+
+    function showToast(msg) {
+        let toast = document.getElementById('toastMsg');
+        toast.innerText = msg;
+        toast.style.display = "block";
+        setTimeout(() => toast.style.display = "none", 1800);
+    }
+
+    function getLinkFromMap(linkKey) {
+        if (!linkKey) return null;
+        for (let [key, url] of LINK_MAP) {
+            if (key.toLowerCase().includes(linkKey.toLowerCase()) || linkKey.toLowerCase().includes(key.toLowerCase())) {
+                return url;
+            }
+        }
+        return null;
+    }
+
+    function openSecureLink(link, type) {
+        if (!link) {
+            alert("⚠️ Link not configured. Contact admin.");
+            return;
+        }
+        showToast(type === "direct" ? "⚡ Opening direct group..." : "🔐 Requesting approval...");
+        
+        let tgIntent = "";
+        if (link.includes("t.me/+")) {
+            let code = link.split("/+").pop();
+            tgIntent = `tg://join?invite=${code}`;
+        } else if (link.includes("joinchat")) {
+            let code = link.split("/joinchat/").pop();
+            tgIntent = `tg://join?invite=${code}`;
+        } else if (link.includes("t.me/") && !link.includes("+") && !link.includes("joinchat")) {
+            let username = link.split("/").pop();
+            tgIntent = `tg://resolve?domain=${username}`;
+        } else {
+            tgIntent = link.replace("https://", "tg://");
+        }
+        setTimeout(() => window.location.href = tgIntent, 80);
+    }
+
+    async function fetchSubjectLink(batch, subject) {
+        showToast("Fetching secure link from sheet...");
+        try {
+            let res = await fetch(`${APPS_SCRIPT_URL}?batch=${encodeURIComponent(batch)}&subject=${encodeURIComponent(subject)}`);
+            let link = await res.text();
+            if (link && link !== "not_found" && link.startsWith("http")) {
+                openSecureLink(link, "approval");
+            } else {
+                alert("No link found for " + subject + ". Please check later.");
+            }
+        } catch(e) {
+            alert("Network error. Please retry.");
+        }
+    }
+
+    function renderApps() {
+        let container = document.getElementById("appsContainer");
+        container.innerHTML = "";
+        APPS_DATA.forEach(app => {
+            let card = document.createElement("div");
+            card.className = "app-card";
+            card.innerHTML = `<div class="app-icon">${app.icon}</div><div class="app-name">${app.name}</div><div class="app-badge">${app.batches.length} Batches</div>`;
+            card.onclick = () => showBatches(app);
+            container.appendChild(card);
+        });
+    }
+
+    function showBatches(app) {
+        currentApp = app;
+        document.getElementById("apps-menu").style.display = "none";
+        document.getElementById("batchLayer").style.display = "block";
+        document.getElementById("batchAppTitle").innerHTML = app.name;
+        document.getElementById("globalBackBtn").style.display = "block";
+        
+        let container = document.getElementById("batchContainer");
+        container.innerHTML = "";
+        app.batches.forEach(batch => {
+            let card = document.createElement("div");
+            card.className = "batch-card";
+            let badgeText = batch.type === "direct" ? "🚀 Direct Join" : (batch.type === "approval" ? "🛡️ Approval Required" : "📖 Subjects");
+            let lectures = batch.type === "golf" ? "📚 10 Subjects" : (batch.type === "direct" ? "✅ Instant Access" : "🔐 Admin Approval");
+            card.innerHTML = `<div class="batch-title">${batch.title}</div><div class="batch-subtitle">${batch.subtitle}</div><div class="lecture-count">${lectures}</div><div style="margin-top:10px;"><span style="background:#d4af3720; padding:3px 10px; border-radius:20px; font-size:10px;">${badgeText}</span></div>`;
+            
+            if (batch.type === "golf") {
+                card.onclick = () => showSubjects(batch.title);
+            } else if (batch.linkKey) {
+                let link = getLinkFromMap(batch.linkKey);
+                if (link) {
+                    card.onclick = () => openSecureLink(link, batch.type);
+                } else {
+                    card.onclick = () => alert("Link not found. Contact admin.");
+                }
+            }
+            container.appendChild(card);
+        });
+    }
+
+    function showSubjects(batchName) {
+        document.getElementById("batchLayer").style.display = "none";
+        document.getElementById("subject-grid").style.display = "block";
+        document.getElementById("subjectBatchName").innerHTML = batchName;
+        let container = document.getElementById("subjectContainer");
+        container.innerHTML = "";
+        SUBJECTS.forEach((sub, idx) => {
+            let card = document.createElement("div");
+            card.className = "subject-card";
+            card.style.background = `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('${SUBJECT_BGS[idx]}')`;
+            card.style.backgroundSize = "cover";
+            card.innerHTML = `<span>${sub}</span>`;
+            card.onclick = () => fetchSubjectLink(batchName, sub);
+            container.appendChild(card);
+        });
+    }
+
+    function backToApps() {
+        document.getElementById("batchLayer").style.display = "none";
+        document.getElementById("subject-grid").style.display = "none";
+        document.getElementById("apps-menu").style.display = "block";
+        document.getElementById("globalBackBtn").style.display = "none";
+        window.scrollTo(0, 0);
+    }
+
+    function checkPassword() {
+        let pass = document.getElementById("pass-field").value;
+        if (pass === "VIBHUU07") {
+            document.getElementById("access-screen").style.display = "none";
+            document.getElementById("apps-menu").style.display = "block";
+            renderApps();
+        } else {
+            alert("❌ ACCESS DENIED! Wrong credentials.");
+        }
+    }
+
+    document.getElementById("backToAppsBtn").onclick = backToApps;
+    document.getElementById("backToBatchBtn").onclick = () => {
+        document.getElementById("subject-grid").style.display = "none";
+        document.getElementById("batchLayer").style.display = "block";
+        if (currentApp) showBatches(currentApp);
+    };
+    document.getElementById("globalBackBtn").onclick = backToApps;
+
+    window.onload = () => {
+        setTimeout(() => {
+            let intro = document.getElementById("intro-overlay");
+            intro.style.opacity = "0";
+            setTimeout(() => {
+                intro.style.display = "none";
+                document.getElementById("access-screen").style.display = "flex";
+            }, 900);
+        }, 2800);
+        document.getElementById("batchLayer").style.display = "none";
+        document.getElementById("subject-grid").style.display = "none";
+        document.getElementById("apps-menu").style.display = "none";
+    };
+</script>
+</body>
+</html>
